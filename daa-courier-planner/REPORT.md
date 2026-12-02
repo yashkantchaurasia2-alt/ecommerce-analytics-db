@@ -6,8 +6,8 @@
 | **Course** | Design & Analysis of Algorithms (ETCCDA302) |
 | **Programme** | B.Tech CSE & Specializations |
 | **Faculty** | Dr. Shweta Agarwal |
-| **Student name** | _________________________ |
-| **Roll number** | _________________________ |
+| **Student name** | Yashkant |
+| **Roll number** | 2501410081 |
 | **Language** | Python 3 (standard library; `matplotlib` for charts only) |
 
 **How to run:** see [README.md](README.md). In short:
