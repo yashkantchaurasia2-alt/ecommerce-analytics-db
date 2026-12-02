@@ -17,6 +17,8 @@ Every query is verified by an automated test suite of 213 checks.
 
 **Website:** https://yashkantchaurasia2-alt.github.io/ecommerce-analytics-db/ is a read-only showcase with the ER diagram, every query with its result, a dashboard, and the test report.
 
+> **Also in this repo:** [`daa-courier-planner/`](daa-courier-planner/) is the DAA capstone (Mini-Courier Planner in Python: sorting, knapsack DP, Dijkstra, TSP approximation).
+
 ## Contents
 - [Tech stack](#tech-stack)
 - [Website](#website)

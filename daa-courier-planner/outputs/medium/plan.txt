@@ -1,0 +1,156 @@
+========================================================================
+ MINI-COURIER PLANNER  |  dataset: medium
+========================================================================
+ Parcels: 80   Delivery points: 30   Roads: 62
+ Vans: 3   Capacity: 100 kg each   Speed: 30 km/h   Start: 09:00   Zones: 4
+
+ STEP 1  Parcels sorted by deadline, then priority  (merge sort)
+------------------------------------------------------------------------
+   #  Parcel  To     Kg  Deadline Priority Value
+   1  P0050   C23    10  11:00    MEDIUM      21
+   2  P0028   C7     20  11:15    HIGH        26
+   3  P0051   C21     4  11:15    LOW         18
+   4  P0014   C16    15  11:30    HIGH        26
+   5  P0077   C26     2  11:30    HIGH        26
+   6  P0002   C3      2  11:30    MEDIUM      21
+   7  P0067   C9      2  12:15    HIGH        24
+   8  P0009   C27     1  12:30    MEDIUM      19
+   9  P0018   C18    15  12:30    MEDIUM      19
+  10  P0034   C25     8  12:30    MEDIUM      19
+  11  P0061   C7      6  12:30    MEDIUM      19
+  12  P0075   C26     1  12:30    MEDIUM      19
+  13  P0038   C24     3  12:45    MEDIUM      19
+  14  P0029   C1     20  12:45    LOW         16
+  15  P0037   C11     5  13:00    MEDIUM      17
+  16  P0036   C20     1  13:15    HIGH        22
+  17  P0044   C13     1  13:15    HIGH        22
+  18  P0013   C20     1  13:15    MEDIUM      17
+  19  P0035   C26     8  13:15    MEDIUM      17
+  20  P0027   C30    12  13:30    LOW         14
+  21  P0076   C25    10  13:30    LOW         14
+  22  P0078   C22     3  14:00    HIGH        20
+  23  P0066   C16    25  14:00    MEDIUM      15
+  24  P0040   C2     10  14:15    HIGH        20
+  25  P0001   C12     5  14:30    HIGH        20
+  ... 55 more parcels (see plan.txt / plan.csv)
+
+ STEP 2  0/1 knapsack DP table for trip 1 (rows = parcels, cols = capacity kg)
+------------------------------------------------------------------------
+ Table is 25 x 101; full table saved to dp_table.txt
+ Best value dp[n][W] = 261
+
+ TRIP 1   van 1, departs 09:00   load 95/100 kg   value 261   parcels 19
+------------------------------------------------------------------------
+  Loaded (knapsack): P0050, P0028, P0009, P0061, P0036, P0013, P0011, P0068, P0033, P0030, P0010, P0063, P0032, P0042, P0049, P0003, P0012, P0074, P0020
+  Stop order (TSP):  D -> C7 -> C14 -> C27 -> C20 -> C23 -> C15 -> C4 -> C29 -> D
+  Roads driven:      D -> C10 -> C19 -> C22 -> C9 -> C7 -> C14 -> C27 -> C20 -> C23 -> C15 -> C4 -> C29 -> C15 -> C20 -> C27 -> C9 -> C22 -> C19 -> C10 -> D
+  Route length:      89.06 km (nearest-neighbour 91.02 km, 2-opt saved 1.96 km)
+  Stop  Name                    Leg km  Arrive  Parcels
+  C7    Customer 7               26.68   09:53  P0028(by 11:15), P0061(by 12:30), P0003(by 19:00), P0020(by 20:45)
+  C14   Customer 14               2.91   10:04  P0068(by 15:15), P0032(by 17:30)
+  C27   Customer 27               3.11   10:15  P0009(by 12:30), P0030(by 16:15), P0074(by 19:15)
+  C20   Customer 20               5.01   10:30  P0036(by 13:15), P0013(by 13:15), P0063(by 17:15)
+  C23   Customer 23               1.77   10:39  P0050(by 11:00), P0011(by 14:45), P0033(by 15:30)
+  C15   Customer 15               1.60   10:47  P0042(by 17:45)
+  C4    Customer 4                3.58   10:59  P0010(by 17:00), P0049(by 18:00)
+  C29   Customer 29               4.04   11:12  P0012(by 19:15)
+  D     Depot                    40.36   12:38  back at depot
+
+ TRIP 2   van 2, departs 09:00   load 100/100 kg   value 179   parcels 16
+------------------------------------------------------------------------
+  Loaded (knapsack): P0051, P0018, P0029, P0044, P0031, P0023, P0039, P0057, P0026, P0071, P0017, P0048, P0054, P0055, P0041, P0062
+  Stop order (TSP):  D -> C21 -> C1 -> C13 -> C6 -> C18 -> C8 -> C28 -> C5 -> D
+  Roads driven:      D -> C3 -> C21 -> C1 -> C13 -> C6 -> C18 -> C8 -> C1 -> C21 -> C10 -> C19 -> C22 -> C9 -> C27 -> C20 -> C28 -> C5 -> C28 -> C20 -> C27 -> C9 -> C22 -> C19 -> C10 -> D
+  Route length:      114.63 km (nearest-neighbour 114.63 km, 2-opt saved 0.00 km)
+  Stop  Name                    Leg km  Arrive  Parcels
+  C21   Customer 21               6.12   09:12  P0051(by 11:15), P0055(by 19:15)
+  C1    Customer 1                4.93   09:27  P0029(by 12:45), P0039(by 16:45)
+  C13   Customer 13               4.56   09:41  P0044(by 13:15)
+  C6    Customer 6                1.99   09:50  P0026(by 17:30), P0041(by 20:15)
+  C18   Customer 18               2.90   10:01  P0018(by 12:30)
+  C8    Customer 8                1.67   10:09  P0023(by 16:30), P0057(by 17:15), P0071(by 17:30), P0048(by 18:15), P0054(by 19:00)
+  C28   Customer 28              48.52   11:51  P0062(by 20:15)
+  C5    Customer 5                3.18   12:03  P0031(by 14:30), P0017(by 17:45)
+  D     Depot                    40.76   13:29  back at depot
+
+ TRIP 3   van 3, departs 09:00   load 99/100 kg   value 270   parcels 18
+------------------------------------------------------------------------
+  Loaded (knapsack): P0014, P0077, P0002, P0034, P0075, P0037, P0035, P0076, P0040, P0001, P0072, P0007, P0069, P0059, P0060, P0004, P0065, P0056
+  Stop order (TSP):  D -> C3 -> C17 -> C2 -> C11 -> C26 -> C12 -> C25 -> C19 -> C16 -> C10 -> D
+  Roads driven:      D -> C3 -> C21 -> C17 -> C2 -> C11 -> C26 -> C12 -> C25 -> C19 -> C16 -> C10 -> D
+  Route length:      43.84 km (nearest-neighbour 46.05 km, 2-opt saved 2.21 km)
+  Stop  Name                    Leg km  Arrive  Parcels
+  C3    Customer 3                3.48   09:07  P0002(by 11:30)
+  C17   Customer 17               9.02   09:30  P0007(by 15:15), P0059(by 16:00)
+  C2    Customer 2                2.60   09:40  P0040(by 14:15)
+  C11   Customer 11               8.16   10:02  P0037(by 13:00)
+  C26   Customer 26               1.79   10:10  P0077(by 11:30), P0075(by 12:30), P0035(by 13:15), P0072(by 14:45), P0060(by 16:30)
+  C12   Customer 12               5.25   10:26  P0001(by 14:30)
+  C25   Customer 25               3.23   10:37  P0034(by 12:30), P0076(by 13:30)
+  C19   Customer 19               3.70   10:49  P0065(by 20:30)
+  C16   Customer 16               1.72   10:58  P0014(by 11:30), P0004(by 18:15)
+  C10   Customer 10               1.66   11:06  P0069(by 15:15), P0056(by 20:45)
+  D     Depot                     3.23   11:18  back at depot
+
+ TRIP 4   van 3, departs 11:33   load 66/100 kg   value 130   parcels 11
+------------------------------------------------------------------------
+  Loaded (knapsack): P0067, P0038, P0027, P0078, P0024, P0080, P0008, P0022, P0046, P0070, P0064
+  Stop order (TSP):  D -> C30 -> C22 -> C9 -> C24 -> D
+  Roads driven:      D -> C10 -> C19 -> C30 -> C22 -> C9 -> C24 -> C9 -> C22 -> C19 -> C10 -> D
+  Route length:      47.92 km (nearest-neighbour 47.92 km, 2-opt saved 0.00 km)
+  Stop  Name                    Leg km  Arrive  Parcels
+  C30   Customer 30              10.13   11:53  P0027(by 13:30), P0080(by 15:30), P0022(by 19:00), P0064(by 19:15)
+  C22   Customer 22               3.24   12:04  P0078(by 14:00)
+  C9    Customer 9                7.49   12:24  P0067(by 12:15), P0024(by 14:30), P0070(by 19:00)  LATE
+  C24   Customer 24               3.14   12:36  P0038(by 12:45), P0008(by 17:00), P0046(by 19:00)
+  D     Depot                    23.92   13:29  back at depot
+
+ TRIP 5   van 1, departs 12:53   load 86/100 kg   value 39   parcels 6
+------------------------------------------------------------------------
+  Loaded (knapsack): P0066, P0025, P0016, P0047, P0021, P0052
+  Stop order (TSP):  D -> C3 -> C16 -> C19 -> C10 -> D
+  Roads driven:      D -> C3 -> C16 -> C19 -> C10 -> D
+  Route length:      13.71 km (nearest-neighbour 14.75 km, 2-opt saved 1.04 km)
+  Stop  Name                    Leg km  Arrive  Parcels
+  C3    Customer 3                3.48   13:00  P0052(by 19:15)
+  C16   Customer 16               2.58   13:10  P0066(by 14:00)
+  C19   Customer 19               1.72   13:19  P0047(by 18:30)
+  C10   Customer 10               2.70   13:29  P0025(by 17:00), P0016(by 18:00), P0021(by 19:15)
+  D     Depot                     3.23   13:41  back at depot
+
+ TRIP 6   van 3, departs 13:44   load 78/100 kg   value 41   parcels 5
+------------------------------------------------------------------------
+  Loaded (knapsack): P0073, P0019, P0045, P0006, P0043
+  Stop order (TSP):  D -> C21 -> C8 -> D
+  Roads driven:      D -> C3 -> C21 -> C1 -> C8 -> C1 -> C21 -> C3 -> D
+  Route length:      32.72 km (nearest-neighbour 32.72 km, 2-opt saved 0.00 km)
+  Stop  Name                    Leg km  Arrive  Parcels
+  C21   Customer 21               6.12   13:56  P0019(by 16:30), P0045(by 18:00)
+  C8    Customer 8               10.24   14:21  P0073(by 14:45), P0006(by 18:45), P0043(by 20:30)
+  D     Depot                    16.36   14:59  back at depot
+
+ TRIP 7   van 2, departs 13:44   load 95/100 kg   value 27   parcels 5
+------------------------------------------------------------------------
+  Loaded (knapsack): P0079, P0053, P0058, P0005, P0015
+  Stop order (TSP):  D -> C7 -> C14 -> C27 -> C15 -> D
+  Roads driven:      D -> C10 -> C19 -> C22 -> C9 -> C7 -> C14 -> C27 -> C20 -> C15 -> C20 -> C27 -> C9 -> C22 -> C19 -> C10 -> D
+  Route length:      77.26 km (nearest-neighbour 79.22 km, 2-opt saved 1.96 km)
+  Stop  Name                    Leg km  Arrive  Parcels
+  C7    Customer 7               26.68   14:38  P0005(by 20:00)
+  C14   Customer 14               2.91   14:48  P0058(by 19:45)
+  C27   Customer 27               3.11   15:00  P0053(by 19:00)
+  C15   Customer 15               8.35   15:21  P0079(by 18:15), P0015(by 20:15)
+  D     Depot                    36.21   16:39  back at depot
+
+ SUMMARY
+------------------------------------------------------------------------
+  Trips: 7   Parcels planned: 80   Total distance: 419.14 km
+  On time: 79   Late: 1  (P0067)
+
+  Runtime of each step (ms):
+    1. sort parcels                  0.150
+    2. knapsack DP                   0.756
+    3. dijkstra                      1.531
+    4. nearest-neighbour TSP         0.061
+    5. 2-opt improvement             0.085
+========================================================================

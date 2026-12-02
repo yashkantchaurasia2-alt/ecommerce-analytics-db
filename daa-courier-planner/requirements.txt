@@ -1,0 +1,1 @@
+matplotlib>=3.5   # only for the PNG charts; the planner runs without it
