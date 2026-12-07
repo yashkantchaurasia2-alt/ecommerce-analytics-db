@@ -221,3 +221,4 @@ All numbers below come from `outputs/`.
 - [Rubric mapping](docs/rubric-mapping.md)
 - [Viva notes](docs/viva-notes.md)
 - [Demo script](demo/demo_script.sql)
+- [Project report (Word)](report/ecommerce-analytics-report.docx) and [presentation (PowerPoint)](report/ecommerce-analytics-presentation.pptx)
